@@ -1,6 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
 import '../models/heritage_book.dart';
+import 'heritage_book_manuscripts.dart';
 
 const List<String> heritageCategories = [
   'All',
@@ -11,7 +12,7 @@ const List<String> heritageCategories = [
   'Culinary',
 ];
 
-final List<HeritageBook> heritageLibraryBooks = [
+const List<HeritageBook> _baseHeritageLibraryBooks = [
   HeritageBook(
     id: 'stones-that-remember',
     title: 'Stones That Remember',
@@ -22,10 +23,10 @@ final List<HeritageBook> heritageLibraryBooks = [
     era: '300 BCE – 1600 CE',
     description:
         'A guided walk through historic stoneworks engineered to gather rain, frame starlight, hold earthquakes at bay, and welcome entire communities into shared shade.',
-    accentColor: const Color(0xFF9C3D28),
-    secondaryColor: const Color(0xFFC48B3B),
+    accentColor: Color(0xFF9C3D28),
+    secondaryColor: Color(0xFFC48B3B),
     motif: CoverMotif.arch,
-    pages: const [
+    pages: [
       BookPageContent(
         pageNumber: 1,
         chapterTitle: 'Stepwells of Gujarat',
@@ -131,10 +132,10 @@ final List<HeritageBook> heritageLibraryBooks = [
     era: '500 BCE – Present',
     description:
         'Every warp and weft remembers a climate, a plant dye, and a community vocabulary. Explore five living textile traditions shaped by patient hands.',
-    accentColor: const Color(0xFF2F5D62),
-    secondaryColor: const Color(0xFFC59B4A),
+    accentColor: Color(0xFF2F5D62),
+    secondaryColor: Color(0xFFC59B4A),
     motif: CoverMotif.loom,
-    pages: const [
+    pages: [
       BookPageContent(
         pageNumber: 1,
         chapterTitle: 'Kanchipuram Silk & Zari',
@@ -225,10 +226,10 @@ final List<HeritageBook> heritageLibraryBooks = [
     era: '5th Century – Present',
     description:
         'Step into open-air courtyards and village squares where musical time bends to dusk, harvest cycles, and living memory.',
-    accentColor: const Color(0xFF5D3A6A),
-    secondaryColor: const Color(0xFFD19A45),
+    accentColor: Color(0xFF5D3A6A),
+    secondaryColor: Color(0xFFD19A45),
     motif: CoverMotif.wave,
-    pages: const [
+    pages: [
       BookPageContent(
         pageNumber: 1,
         chapterTitle: 'Carnatic Ragas & Mood',
@@ -319,10 +320,10 @@ final List<HeritageBook> heritageLibraryBooks = [
     era: 'Ancient – Present',
     description:
         'Long before printed encyclopedias, memorable stories stored navigation maps, civic ethics, and humor around glowing kitchen fires.',
-    accentColor: const Color(0xFF3E5C3A),
-    secondaryColor: const Color(0xFFC29248),
+    accentColor: Color(0xFF3E5C3A),
+    secondaryColor: Color(0xFFC29248),
     motif: CoverMotif.scroll,
-    pages: const [
+    pages: [
       BookPageContent(
         pageNumber: 1,
         chapterTitle: 'Panchatantra Fables',
@@ -413,10 +414,10 @@ final List<HeritageBook> heritageLibraryBooks = [
     era: '3000 BCE – Present',
     description:
         'Recipes are edible archives. Read how fermentation, maize science, spice trade winds, and communal platters shaped everyday heritage.',
-    accentColor: const Color(0xFF8C4A27),
-    secondaryColor: const Color(0xFFB59E42),
+    accentColor: Color(0xFF8C4A27),
+    secondaryColor: Color(0xFFB59E42),
     motif: CoverMotif.compass,
-    pages: const [
+    pages: [
       BookPageContent(
         pageNumber: 1,
         chapterTitle: 'Malabar Pepper Routes',
@@ -508,10 +509,10 @@ final List<HeritageBook> heritageLibraryBooks = [
     era: '3000 BCE – Present',
     description:
         'A complete photographic-style companion to world culture and heritage: thirteen richly illustrated chapters connecting ancient cities, living traditions, sacred arts, culinary wisdom, and the shared future of human memory.',
-    accentColor: const Color(0xFF3E6B5C),
-    secondaryColor: const Color(0xFFC48B3B),
+    accentColor: Color(0xFF3E6B5C),
+    secondaryColor: Color(0xFFC48B3B),
     motif: CoverMotif.compass,
-    pages: const [
+    pages: [
       BookPageContent(
         pageNumber: 1,
         chapterTitle: 'The First Cities of Mesopotamia',
@@ -761,15 +762,80 @@ const Map<String, HeritageArtworkStyle> chapterArtwork = {
   'Atlas of Shared Human Heritage': HeritageArtworkStyle.atlas,
 };
 
-extension HeritagePageVisuals on BookPageContent {
-  HeritageArtworkStyle get illustration =>
-      chapterArtwork[chapterTitle] ?? HeritageArtworkStyle.atlas;
+const Map<String, String> bookPrefaces = {
+  'stones-that-remember':
+      'Stone is the most patient witness human beings have found. Across deserts, monsoon plains, forested hills, and canyon cliffs, builders shaped local rock into places that gathered water, framed light, and held communities together. This volume visits six landmarks where structural ingenuity and social purpose meet, from the stepped depths of a Gujarati well to the mortarless granite curves of Great Zimbabwe. Each chapter pairs a full narrative with pictures drawn from the architecture, carving, and landscape it describes.',
+  'threads-of-time':
+      'A woven cloth is a kind of written record. Warp and weft carry the memory of a place, a family, and a set of hands trained over years. In these five chapters we follow silk in Kanchipuram, proverb-filled strips in Ashanti, portable backstrap looms in the Andes, fermenting indigo vats in Japan, and medallion carpets in Iran. Illustrated plates show the looms, dyes, motifs, and ceremonial settings that give each textile its voice.',
+  'echoes-of-the-courtyard':
+      'Music does not live only in written notation; it lives in bodies, rooms, and shared attention. This volume enters five performing traditions where rhythm, breath, mask, and gesture carry meaning across generations: Carnatic ragas, the songs of West African griots, Javanese bronze gamelan, Andalusian flamenco compás, and the subtle tilt of a Noh mask. Each chapter is illustrated with scenes of instruments, performers, and the spaces where the music takes place.',
+  'voices-by-the-hearth':
+      'Before printed books were common, whole worlds of wisdom travelled by voice. Around hearths, on verandas, and aboard voyaging canoes, storytellers carried fables, genealogies, star maps, and witty songs of reconciliation. These five chapters follow the Panchatantra’s clever animals, Irish and Scottish seanchai, Polynesian star chants, Inuit song duels, and the tales exchanged in caravanserai courtyards, with pictures tied to each story’s setting and craft.',
+  'spice-and-grain-ledger':
+      'Every kitchen is an archive of climate, trade, and invention. This volume follows five foodways that changed how people ate and gathered: Malabar pepper carried on monsoon winds, East Asian jars of patient fermentation, the alkaline bath of Mesoamerican nixtamalization, the generous small bowls of a Levantine mezze table, and the shared injera platter of the Ethiopian highlands. Illustrated plates show ingredients, tools, and the tables that give each dish its social meaning.',
+  'world-heritage-atlas':
+      'This atlas is a journey through thirteen landmarks and living traditions that together map the reach of human ingenuity. From the first clay tablets of Mesopotamia and the planned streets of the Indus Valley to the libraries of Baghdad, the roads of the Inca, the star compasses of Pacific navigators, and the festivals that light our winters, each chapter shows how a particular place answered a universal need. Full narratives and topic-specific pictures invite you to read the world as a single, connected story.',
+};
 
-  List<String> get plateCaptions => [
-        '$chapterTitle · $regionLabel',
-        'Detail: ${keyTopics.isNotEmpty ? keyTopics.first : "Craft"}',
-        keyTopics.length > 1
-            ? 'Motif: ${keyTopics.last}'
-            : '$eraLabel pattern study',
-      ];
+extension HeritagePageVisuals on BookPageContent {
+  HeritageArtworkStyle get illustration => allPictures.isNotEmpty
+      ? allPictures.first.style
+      : chapterArtwork[chapterTitle] ?? HeritageArtworkStyle.atlas;
+
+  List<BookPicture> get contentPictures => allPictures.isNotEmpty
+      ? allPictures
+      : [
+          BookPicture(
+            style: illustration,
+            subject: chapterTitle,
+            caption: '$chapterTitle · $regionLabel',
+          ),
+        ];
+
+  List<String> get plateCaptions => contentPictures
+      .map((picture) => picture.caption)
+      .toList(growable: false);
 }
+
+List<HeritageBook> _expandedBooks() {
+  return _baseHeritageLibraryBooks.map((book) {
+    final expandedPages = book.pages.map((page) {
+      final manuscript = chapterManuscripts[page.chapterTitle];
+      if (manuscript == null) return page;
+      final sections = manuscript.buildSections(page.chapterTitle);
+      return BookPageContent(
+        pageNumber: page.pageNumber,
+        chapterTitle: page.chapterTitle,
+        sectionSubtitle: page.sectionSubtitle,
+        eraLabel: page.eraLabel,
+        regionLabel: page.regionLabel,
+        paragraphs: sections.expand((section) => section.paragraphs).toList(),
+        keyTopics: page.keyTopics,
+        highlightExcerpt: page.highlightExcerpt,
+        isFeaturedTopicPage: page.isFeaturedTopicPage,
+        sections: sections,
+        pictures: manuscript.pictures,
+        chapterLead: manuscript.opening,
+        closingReflection: manuscript.quote,
+      );
+    }).toList();
+    return HeritageBook(
+      id: book.id,
+      title: book.title,
+      subtitle: book.subtitle,
+      author: book.author,
+      category: book.category,
+      region: book.region,
+      era: book.era,
+      description: book.description,
+      accentColor: book.accentColor,
+      secondaryColor: book.secondaryColor,
+      motif: book.motif,
+      pages: expandedPages,
+      preface: bookPrefaces[book.id] ?? '',
+      editionNote: 'Markiva Illustrated Heritage Edition',
+    );
+  }).toList(growable: false);
+}
+
+final List<HeritageBook> heritageLibraryBooks = _expandedBooks();

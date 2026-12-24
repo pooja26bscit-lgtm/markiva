@@ -6,8 +6,8 @@ Secure, illustrated culture and heritage reader built with Flutter.
 
 - **Private profiles**: sign up with email + password or continue with Google; each profile has isolated bookmarks, reading progress, read pages, settings, and theme.
 - **Security**: salted PBKDF2-HMAC-SHA256 password hashing (210000 iterations), account/session persistence in `flutter_secure_storage`, constant-time hash comparison, and user-scoped local storage. No raw passwords are stored. Google sign-in uses `google_sign_in` OAuth and never collects a Google password.
-- **Worldwide heritage library**: topic chapters covering architecture, crafts, festivals, oral traditions, and living heritage, plus the flagship `The World Heritage Atlas` with 13 illustrated chapters across six continents.
-- **Topic-related pictures**: custom vector plate illustrations for every chapter (scene, pattern detail, and emblem variants), captions, a gallery in the reader, thumbnails on library cards, and a full-screen lightbox.
+- **Full-length worldwide heritage books**: six complete volumes covering architecture, crafts, festivals, oral traditions, and living heritage, plus the flagship `The World Heritage Atlas` with 13 chapters across six continents. All 39 chapters include a preface-backed volume, four written sections, chapter lead and closing reflection, table of contents, and next-chapter navigation.
+- **Content-related pictures**: four original captioned illustrations per chapter tied directly to each section's subject, an inline picture beside every section, a chapter gallery, thumbnails on library cards, and a full-screen lightbox.
 
 ## Getting Started
 

@@ -69,10 +69,23 @@ void main() {
     await tester.pump();
 
     expect(find.byType(BookReaderScreen), findsOneWidget);
-    expect(find.byType(HeritageArtwork, skipOffstage: false), findsNWidgets(4));
+    expect(
+      find.byType(HeritageArtwork, skipOffstage: false),
+      findsAtLeastNWidgets(5),
+    );
+    tester.widget<Scrollable>(find.byType(Scrollable).first).controller!.jumpTo(420);
+    await tester.pump();
+    expect(
+      find.text('A Landmark in World History', skipOffstage: false),
+      findsOneWidget,
+    );
+    expect(
+      find.byType(HeritageArtwork, skipOffstage: false),
+      findsAtLeastNWidgets(5),
+    );
     expect(
       find.text(
-        'The First Cities of Mesopotamia · Tigris & Euphrates, Iraq',
+        atlas.pages.first.sections.first.picture!.caption,
         skipOffstage: false,
       ),
       findsWidgets,

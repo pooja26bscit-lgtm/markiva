@@ -13,6 +13,7 @@ class HeritageArtwork extends StatelessWidget {
     required this.caption,
     this.variant = 0,
     this.height = 196,
+    this.onTap,
     super.key,
   });
 
@@ -22,6 +23,7 @@ class HeritageArtwork extends StatelessWidget {
   final String caption;
   final int variant;
   final double height;
+  final VoidCallback? onTap;
 
   @override
   Widget build(BuildContext context) {
@@ -41,6 +43,11 @@ class HeritageArtwork extends StatelessWidget {
                 variant: variant,
               ),
             ),
+            if (onTap != null)
+              Material(
+                color: Colors.transparent,
+                child: InkWell(onTap: onTap),
+              ),
             Positioned(
               left: 0,
               right: 0,
@@ -58,14 +65,26 @@ class HeritageArtwork extends StatelessWidget {
                     ],
                   ),
                 ),
-                child: Text(
-                  caption,
-                  style: const TextStyle(
-                    color: Colors.white,
-                    fontSize: 12,
-                    fontWeight: FontWeight.w600,
-                    letterSpacing: 0.2,
-                  ),
+                child: Row(
+                  children: [
+                    Expanded(
+                      child: Text(
+                        caption,
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 12,
+                          fontWeight: FontWeight.w600,
+                          letterSpacing: 0.2,
+                        ),
+                      ),
+                    ),
+                    if (onTap != null)
+                      const Icon(
+                        Icons.open_in_full_rounded,
+                        color: Colors.white,
+                        size: 15,
+                      ),
+                  ],
                 ),
               ),
             ),
@@ -90,21 +109,24 @@ class HeritageGallery extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final captions = _captionsFor(page);
-    final variants = [0, 1, 2];
-
+    final pictures = page.contentPictures;
     return Column(
       crossAxisAlignment: CrossAxisAlignment.start,
       children: [
-        GestureDetector(
-          onTap: () => _openLightbox(context, 0, captions),
-          child: HeritageArtwork(
-            style: page.illustration,
+        HeritageArtwork(
+          style: pictures.first.style,
+          variant: pictures.first.variant,
+          accent: accent,
+          secondary: secondary,
+          caption: pictures.first.caption,
+          height: 205,
+          onTap: () => openHeritageLightbox(
+            context,
+            pictures: pictures,
+            initialIndex: 0,
+            page: page,
             accent: accent,
             secondary: secondary,
-            caption: captions[0],
-            variant: 0,
-            height: 205,
           ),
         ),
         const SizedBox(height: 10),
@@ -112,21 +134,26 @@ class HeritageGallery extends StatelessWidget {
           height: 96,
           child: ListView.separated(
             scrollDirection: Axis.horizontal,
-            itemCount: variants.length,
+            itemCount: pictures.length,
             separatorBuilder: (_, _) => const SizedBox(width: 10),
             itemBuilder: (_, index) {
-              final variant = variants[index];
-              return GestureDetector(
-                onTap: () => _openLightbox(context, variant, captions),
-                child: SizedBox(
-                  width: 122,
-                  child: HeritageArtwork(
-                    style: page.illustration,
+              final picture = pictures[index];
+              return SizedBox(
+                width: 132,
+                child: HeritageArtwork(
+                  style: picture.style,
+                  variant: picture.variant,
+                  accent: accent,
+                  secondary: secondary,
+                  caption: picture.caption,
+                  height: 96,
+                  onTap: () => openHeritageLightbox(
+                    context,
+                    pictures: pictures,
+                    initialIndex: index,
+                    page: page,
                     accent: accent,
                     secondary: secondary,
-                    caption: captions[index],
-                    variant: variant,
-                    height: 96,
                   ),
                 ),
               );
@@ -136,74 +163,60 @@ class HeritageGallery extends StatelessWidget {
       ],
     );
   }
+}
 
-  List<String> _captionsFor(BookPageContent page) {
-    if (page.plateCaptions.length >= 3) {
-      return page.plateCaptions.take(3).toList();
-    }
-    final topics = page.keyTopics;
-    return [
-      page.plateCaptions.isNotEmpty
-          ? page.plateCaptions.first
-          : '${page.chapterTitle} · ${page.regionLabel}',
-      topics.isNotEmpty
-          ? 'Detail: ${topics.first}'
-          : 'Ornamental detail',
-      topics.length > 1
-          ? 'Motif: ${topics.last}'
-          : '${page.eraLabel} pattern study',
-    ];
-  }
-
-  void _openLightbox(
-    BuildContext context,
-    int initialVariant,
-    List<String> captions,
-  ) {
-    Navigator.of(context).push(
-      MaterialPageRoute<void>(
-        builder: (_) => _ArtworkLightbox(
-          page: page,
-          accent: accent,
-          secondary: secondary,
-          captions: captions,
-          initialVariant: initialVariant,
-        ),
+Future<void> openHeritageLightbox(
+  BuildContext context, {
+  required List<BookPicture> pictures,
+  required int initialIndex,
+  required BookPageContent page,
+  required Color accent,
+  required Color secondary,
+}) {
+  return Navigator.of(context).push<void>(
+    MaterialPageRoute<void>(
+      builder: (_) => _ArtworkLightbox(
+        pictures: pictures,
+        initialIndex: initialIndex,
+        page: page,
+        accent: accent,
+        secondary: secondary,
       ),
-    );
-  }
+    ),
+  );
 }
 
 class _ArtworkLightbox extends StatefulWidget {
   const _ArtworkLightbox({
+    required this.pictures,
+    required this.initialIndex,
     required this.page,
     required this.accent,
     required this.secondary,
-    required this.captions,
-    required this.initialVariant,
   });
 
+  final List<BookPicture> pictures;
+  final int initialIndex;
   final BookPageContent page;
   final Color accent;
   final Color secondary;
-  final List<String> captions;
-  final int initialVariant;
 
   @override
   State<_ArtworkLightbox> createState() => _ArtworkLightboxState();
 }
 
 class _ArtworkLightboxState extends State<_ArtworkLightbox> {
-  late int _variant;
+  late int _index;
 
   @override
   void initState() {
     super.initState();
-    _variant = widget.initialVariant;
+    _index = widget.initialIndex.clamp(0, widget.pictures.length - 1);
   }
 
   @override
   Widget build(BuildContext context) {
+    final picture = widget.pictures[_index];
     return Scaffold(
       backgroundColor: const Color(0xFF14100D),
       appBar: AppBar(
@@ -220,17 +233,17 @@ class _ArtworkLightboxState extends State<_ArtworkLightbox> {
               AspectRatio(
                 aspectRatio: 1.35,
                 child: HeritageArtwork(
-                  style: widget.page.illustration,
+                  style: picture.style,
+                  variant: picture.variant,
                   accent: widget.accent,
                   secondary: widget.secondary,
-                  caption: widget.captions[_variant],
-                  variant: _variant,
+                  caption: picture.caption,
                   height: double.infinity,
                 ),
               ),
               const SizedBox(height: 16),
               Text(
-                widget.captions[_variant],
+                picture.caption,
                 textAlign: TextAlign.center,
                 style: const TextStyle(
                   color: Colors.white,
@@ -253,14 +266,16 @@ class _ArtworkLightboxState extends State<_ArtworkLightbox> {
                 children: [
                   IconButton(
                     color: Colors.white,
-                    onPressed: () =>
-                        setState(() => _variant = (_variant + 2) % 3),
+                    onPressed: () => setState(
+                      () => _index =
+                          (_index - 1) % widget.pictures.length,
+                    ),
                     icon: const Icon(Icons.arrow_back_ios_new_rounded),
                   ),
-                  ...List.generate(3, (index) {
-                    final active = index == _variant;
+                  ...List.generate(widget.pictures.length, (index) {
+                    final active = index == _index;
                     return GestureDetector(
-                      onTap: () => setState(() => _variant = index),
+                      onTap: () => setState(() => _index = index),
                       child: Container(
                         width: active ? 28 : 10,
                         height: 10,
@@ -276,8 +291,10 @@ class _ArtworkLightboxState extends State<_ArtworkLightbox> {
                   }),
                   IconButton(
                     color: Colors.white,
-                    onPressed: () =>
-                        setState(() => _variant = (_variant + 1) % 3),
+                    onPressed: () => setState(
+                      () => _index =
+                          (_index + 1) % widget.pictures.length,
+                    ),
                     icon: const Icon(Icons.arrow_forward_ios_rounded),
                   ),
                 ],

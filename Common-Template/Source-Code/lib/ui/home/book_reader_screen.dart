@@ -3,8 +3,10 @@ import 'package:provider/provider.dart';
 
 import '../../models/bookmark_entry.dart';
 import '../../models/heritage_book.dart';
+import '../../data/heritage_library_data.dart';
 import '../../models/reader_settings.dart';
 import '../../state/markiva_controller.dart';
+import '../widgets/book_cover.dart';
 import '../widgets/heritage_artwork.dart';
 
 class BookReaderScreen extends StatefulWidget {
@@ -81,6 +83,16 @@ class _BookReaderScreenState extends State<BookReaderScreen> {
         ),
         actions: [
           IconButton(
+            tooltip: 'Book cover & preface',
+            icon: const Icon(Icons.menu_book_rounded),
+            onPressed: _openTitlePage,
+          ),
+          IconButton(
+            tooltip: 'Table of contents',
+            icon: const Icon(Icons.list_alt_rounded),
+            onPressed: _openContents,
+          ),
+          IconButton(
             tooltip: bookmark == null ? 'Bookmark this page' : 'Edit bookmark',
             icon: Icon(
               bookmark == null
@@ -100,6 +112,15 @@ class _BookReaderScreenState extends State<BookReaderScreen> {
       body: ListView(
         padding: const EdgeInsets.fromLTRB(20, 16, 20, 32),
         children: [
+          Text(
+            'CHAPTER $_page',
+            style: Theme.of(context).textTheme.labelSmall?.copyWith(
+                  fontWeight: FontWeight.w800,
+                  color: widget.book.accentColor,
+                  letterSpacing: 1.4,
+                ),
+          ),
+          const SizedBox(height: 4),
           Text(
             content.chapterTitle,
             style: Theme.of(context).textTheme.headlineSmall?.copyWith(
@@ -129,16 +150,11 @@ class _BookReaderScreenState extends State<BookReaderScreen> {
             secondary: widget.book.secondaryColor,
           ),
           const Divider(height: 32),
-          ...content.paragraphs.map(
-            (paragraph) => Padding(
-              padding: const EdgeInsets.only(bottom: 16),
-              child: Text(
-                paragraph,
-                style: TextStyle(
-                  fontSize: settings.fontSize,
-                  height: settings.lineHeight,
-                ),
-              ),
+          ...content.contentSections.expand(
+            (section) => _buildSection(
+              section,
+              settings: settings,
+              scheme: scheme,
             ),
           ),
           const SizedBox(height: 8),
@@ -199,6 +215,15 @@ class _BookReaderScreenState extends State<BookReaderScreen> {
                     ))
                 .toList(),
           ),
+          if (_page < widget.book.totalPages) ...[
+            const SizedBox(height: 28),
+            FilledButton.icon(
+              onPressed: () => _goToPage(_page + 1),
+              icon: const Icon(Icons.arrow_forward_rounded),
+              label: Text(
+                  'Next chapter: ${widget.book.pageAt(_page + 1).chapterTitle}'),
+            ),
+          ],
         ],
       ),
       bottomNavigationBar: SafeArea(
@@ -235,6 +260,242 @@ class _BookReaderScreenState extends State<BookReaderScreen> {
             ],
           ),
         ),
+      ),
+    );
+  }
+
+  List<Widget> _buildSection(
+    BookSection section, {
+    required ReaderSettings settings,
+    required ColorScheme scheme,
+  }) {
+    final widgets = <Widget>[
+      const SizedBox(height: 20),
+      Text(
+        section.heading,
+        style: Theme.of(context).textTheme.titleLarge?.copyWith(
+              fontWeight: FontWeight.w800,
+              color: widget.book.accentColor,
+            ),
+      ),
+      const SizedBox(height: 10),
+      ...section.paragraphs.map(
+        (paragraph) => Padding(
+          padding: const EdgeInsets.only(bottom: 14),
+          child: Text(
+            paragraph,
+            style: TextStyle(
+              fontSize: settings.fontSize,
+              height: settings.lineHeight,
+            ),
+          ),
+        ),
+      ),
+    ];
+    if (section.pullQuote != null) {
+      widgets.add(
+        Padding(
+          padding: const EdgeInsets.symmetric(vertical: 8),
+          child: Text(
+            '“${section.pullQuote}”',
+            style: TextStyle(
+              fontSize: settings.fontSize + 1,
+              height: 1.45,
+              fontStyle: FontStyle.italic,
+              fontWeight: FontWeight.w600,
+              color: widget.book.accentColor,
+            ),
+          ),
+        ),
+      );
+    }
+    final picture = section.picture;
+    if (picture != null) {
+      final pictures = _chapterPictures;
+      final initialIndex = pictures
+          .indexWhere((item) => item.subject == picture.subject)
+          .clamp(0, pictures.length - 1);
+      widgets.addAll([
+        const SizedBox(height: 4),
+        HeritageArtwork(
+          style: picture.style,
+          variant: picture.variant,
+          accent: widget.book.accentColor,
+          secondary: widget.book.secondaryColor,
+          caption: picture.caption,
+          height: 188,
+          onTap: () => openHeritageLightbox(
+            context,
+            pictures: pictures,
+            initialIndex: initialIndex,
+            page: widget.book.pageAt(_page),
+            accent: widget.book.accentColor,
+            secondary: widget.book.secondaryColor,
+          ),
+        ),
+      ]);
+    }
+    return widgets;
+  }
+
+  List<BookPicture> get _chapterPictures {
+    final page = widget.book.pageAt(_page);
+    final fromSections = page.contentSections
+        .map((section) => section.picture)
+        .whereType<BookPicture>()
+        .toList();
+    return fromSections.isNotEmpty ? fromSections : page.contentPictures;
+  }
+
+  Future<void> _openTitlePage() async {
+    await showDialog<void>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        contentPadding: const EdgeInsets.fromLTRB(24, 24, 24, 16),
+        content: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            crossAxisAlignment: CrossAxisAlignment.start,
+            children: [
+              Center(child: BookCover(book: widget.book, width: 160, height: 224)),
+              const SizedBox(height: 20),
+              Text(
+                widget.book.title,
+                style: Theme.of(dialogContext).textTheme.headlineSmall?.copyWith(
+                      fontWeight: FontWeight.w800,
+                      color: widget.book.accentColor,
+                    ),
+              ),
+              const SizedBox(height: 6),
+              Text(widget.book.subtitle,
+                  style: Theme.of(dialogContext).textTheme.titleMedium),
+              const SizedBox(height: 6),
+              Text(
+                'Edited by ${widget.book.author} · ${widget.book.editionNote}',
+                style: Theme.of(dialogContext).textTheme.bodySmall,
+              ),
+              const Divider(height: 24),
+              Text(
+                'Preface',
+                style: Theme.of(dialogContext).textTheme.titleMedium?.copyWith(
+                      fontWeight: FontWeight.w700,
+                    ),
+              ),
+              const SizedBox(height: 8),
+              Text(widget.book.preface),
+              const SizedBox(height: 12),
+              Text(
+                '${widget.book.totalPages} full chapters · '
+                '${widget.book.totalWords} words · '
+                '${widget.book.totalPictures} topic illustrations',
+                style: Theme.of(dialogContext).textTheme.labelMedium?.copyWith(
+                      fontWeight: FontWeight.w700,
+                      color: widget.book.accentColor,
+                    ),
+              ),
+            ],
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: const Text('Close'),
+          ),
+          FilledButton.icon(
+            icon: const Icon(Icons.play_arrow_rounded),
+            label: const Text('Begin reading'),
+            onPressed: () {
+              Navigator.pop(dialogContext);
+              _goToPage(1);
+            },
+          ),
+        ],
+      ),
+    );
+  }
+
+  Future<void> _openContents() async {
+    final scheme = Theme.of(context).colorScheme;
+    await showDialog<void>(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        titlePadding: const EdgeInsets.fromLTRB(24, 20, 16, 8),
+        contentPadding: const EdgeInsets.fromLTRB(16, 8, 16, 12),
+        title: Column(
+          crossAxisAlignment: CrossAxisAlignment.start,
+          children: [
+            Text(
+              'Contents',
+              style: Theme.of(dialogContext)
+                  .textTheme
+                  .headlineSmall
+                  ?.copyWith(fontWeight: FontWeight.w800),
+            ),
+            Text(
+              widget.book.title,
+              style: Theme.of(dialogContext)
+                  .textTheme
+                  .bodyMedium
+                  ?.copyWith(color: scheme.onSurface.withValues(alpha: 0.7)),
+            ),
+          ],
+        ),
+        content: SizedBox(
+          width: double.maxFinite,
+          child: ListView.separated(
+            shrinkWrap: true,
+            itemCount: widget.book.pages.length,
+            separatorBuilder: (_, _) => const Divider(height: 1),
+            itemBuilder: (_, index) {
+              final page = widget.book.pages[index];
+              final picture = page.contentPictures.isNotEmpty
+                  ? page.contentPictures.first
+                  : null;
+              return ListTile(
+                leading: SizedBox(
+                  width: 54,
+                  height: 44,
+                  child: picture == null
+                      ? const Icon(Icons.menu_book_outlined)
+                      : ClipRRect(
+                          borderRadius: BorderRadius.circular(8),
+                          child: HeritageArtwork(
+                            style: picture.style,
+                            variant: picture.variant,
+                            accent: widget.book.accentColor,
+                            secondary: widget.book.secondaryColor,
+                            caption: '',
+                            height: 44,
+                          ),
+                        ),
+                ),
+                title: Text(page.chapterTitle),
+                subtitle: Text(
+                  '${page.regionLabel} · ${page.contentSections.length} sections',
+                  maxLines: 1,
+                  overflow: TextOverflow.ellipsis,
+                ),
+                trailing: Text(
+                  '${index + 1}',
+                  style: Theme.of(dialogContext).textTheme.titleMedium?.copyWith(
+                        fontWeight: FontWeight.w800,
+                        color: widget.book.accentColor,
+                      ),
+                ),
+                onTap: () {
+                  Navigator.pop(dialogContext);
+                  _goToPage(index + 1);
+                },
+              );
+            },
+          ),
+        ),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.pop(dialogContext),
+            child: const Text('Close'),
+          ),
+        ],
       ),
     );
   }
