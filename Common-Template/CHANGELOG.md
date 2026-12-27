@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [f2e9232] - 2026-12-27 07:30:00 IST
+
+- **Progression**: `17b51eb` --> `f2e9232`
+- **Old Commit Hash**: `17b51eb`
+- **New Commit Hash**: `f2e9232`
+- **Timestamp (IST)**: `2026-12-27 07:30:00 IST`
+- **Commit Message**: `feat: add Markiva Heritage World, AI guide/scanner, Capacitor Gradle Java APK`
+
+### Progression Summary
+Added the Markiva Heritage World expansion (Prompts 26–40) in `digital-heritage-explorer/` covering Tamil Heritage, Indian Civilizations, World Heritage, Arts & Traditions, Ancient Science, Archaeology, Cultural Map, Past vs Present, Cultural Stories, Learning Centre, AI Heritage Tutor (English/Tamil), Heritage Journal, and Preservation Checklist.
+Added the on-device AI Study Guide, Word Meaning Glossary, Visual Plates, and Camera Textbook Scanner inside `Common-Template/Source-Code/` (all tests passing).
+Installed Eclipse Temurin OpenJDK 21, Android SDK 37.0, and Gradle 9.8.2 on `C:\Android\`, compiled the real Capacitor + Gradle + Java APK (`4.59 MB`), and saved it at `Common-Template/apk/markiva-heritage-world-debug.apk`.
+Committed and pushed all 83 clean source files and the compiled APK to `origin/main` without `node_modules/`, Gradle caches, or `local.properties`.
+
+### Keylogger Report
+No automated Python changelog script was executed because Python is not installed on this machine.
+The progression entry was recorded manually from real `git` and Gradle build output.
+No keylogger log contents were fabricated or committed (`*.log` remains gitignored).
+
+---
+
 ## [a2b4a70] - 2026-12-10 23:51:22 IST
 
 - **Progression**: `a46535e` --> `57bde24` --> `a2b4a70`
