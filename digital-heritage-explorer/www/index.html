@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Markiva — Digital Culture &amp; Heritage Learning Platform</title>
+  <link rel="stylesheet" href="styles.css" />
+  <link rel="stylesheet" href="heritage-world.css" />
+</head>
+<body>
+  <!-- Header & Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#home" class="brand" aria-label="Digital Heritage Bookmark Explorer Home">
+        <!-- Custom SVG Logo (Prompt 2) -->
+        <svg class="brand-logo" viewBox="0 0 64 64" width="44" height="44" role="img" aria-label="Heritage Bookmark Logo">
+          <defs>
+            <linearGradient id="logoGrad" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#9C3D28" />
+              <stop offset="100%" stop-color="#C8932E" />
+            </linearGradient>
+          </defs>
+          <rect x="3" y="3" width="58" height="58" rx="16" fill="url(#logoGrad)" />
+          <!-- Ornate heritage arch -->
+          <path d="M16 46V27c0-9 7-15 16-15s16 6 16 15v19" fill="none" stroke="#FFF6E6" stroke-width="3" stroke-linecap="round" />
+          <!-- Inner bookmark ribbon -->
+          <path d="M24 22h16v26l-8-6-8 6V22z" fill="#FFF6E6" />
+          <!-- Lotus / compass star inside bookmark -->
+          <circle cx="32" cy="31" r="4" fill="#9C3D28" />
+          <path d="M32 24v3M32 35v3M25 31h3M36 31h3" stroke="#C8932E" stroke-width="2" stroke-linecap="round" />
+          <line x1="14" y1="48" x2="50" y2="48" stroke="#FFF6E6" stroke-width="3" stroke-linecap="round" />
+        </svg>
+        <div class="brand-text">
+          <span class="brand-title" data-i18n="brandTitle">Digital Heritage</span>
+          <span class="brand-subtitle" data-i18n="brandSubtitle">Bookmark Explorer</span>
+        </div>
+      </a>
+
+      <nav class="main-nav" aria-label="Primary Navigation">
+        <a href="#heritage-world">Heritage World</a>
+        <a href="#explorer" data-i18n="navExplore">Explorer</a>
+        <a href="#timeline" data-i18n="navTimeline">Timeline</a>
+        <a href="#gallery" data-i18n="navGallery">Gallery</a>
+        <a href="#quiz" data-i18n="navQuiz">Quiz</a>
+        <a href="#game" data-i18n="navGame">Game</a>
+        <a href="#progress" data-i18n="navProgress">Progress</a>
+      </nav>
+
+      <div class="header-actions">
+        <button id="bookmarksOpenBtn" class="btn btn-soft btn-sm" type="button">
+          <span>🔖</span>
+          <span data-i18n="myBookmarks">Bookmarks</span>
+          <span id="headerBookmarkCount" class="count-pill">0</span>
+        </button>
+        <button id="langToggleBtn" class="btn btn-outline btn-sm" type="button" title="Switch language">
+          தமிழ் / EN
+        </button>
+        <button id="themeToggleBtn" class="icon-btn" type="button" title="Toggle light/dark mode" aria-label="Toggle theme">
+          🌙
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- Hero Section (Prompt 1) -->
+    <section id="home" class="hero">
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow" data-i18n="heroEyebrow">🇮🇳 Interactive Student Heritage Guide</span>
+          <h1 data-i18n="heroTitle">Explore India’s Timeless Cultural Heritage — One Bookmark at a Time</h1>
+          <p class="hero-desc" data-i18n="heroDesc">
+            Discover iconic monuments, ancient Tamil Nadu temples, classical dances, festivals, crafts, and inspiring personalities. Save your favourite topics, test your knowledge, play learning games, and switch seamlessly between English and Tamil.
+          </p>
+          <div class="hero-cta">
+            <a href="#explorer" class="btn btn-primary" data-i18n="heroStartBtn">Start Exploring</a>
+            <a href="#quiz" class="btn btn-outline" data-i18n="heroQuizBtn">Take Heritage Quiz</a>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-box">
+              <strong id="statTopics">0</strong>
+              <span data-i18n="statTopicsLabel">Heritage Bookmarks</span>
+            </div>
+            <div class="stat-box">
+              <strong id="statSaved">0</strong>
+              <span data-i18n="statSavedLabel">Saved by You</span>
+            </div>
+            <div class="stat-box">
+              <strong id="statMastery">0%</strong>
+              <span data-i18n="statMasteryLabel">Mastery Progress</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-showcase" aria-label="Featured Monument Highlights">
+          <div id="heroFeaturedCard" class="featured-card"></div>
+          <div class="mini-highlights">
+            <button type="button" class="mini-pill" data-jump-id="taj-mahal">Taj Mahal</button>
+            <button type="button" class="mini-pill" data-jump-id="mahabalipuram">Mahabalipuram</button>
+            <button type="button" class="mini-pill" data-jump-id="hampi">Hampi</button>
+            <button type="button" class="mini-pill" data-jump-id="bharatanatyam">Bharatanatyam</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Markiva Heritage World (Prompts 26–40) -->
+    <section id="heritage-world" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow">MARKIVA · Discover Your Roots. Understand Your World.</span>
+            <h2>Markiva Heritage World</h2>
+            <p class="section-sub">
+              An AI-powered Culture &amp; Heritage Learning Platform uniting Tamil heritage, Indian civilizations, World Heritage, archaeology, cultural maps, Past vs Present, student study resources, and responsible preservation.
+            </p>
+          </div>
+        </div>
+
+        <div id="hwPillars" class="hw-pillars"></div>
+        <div id="hwDaily" class="hw-daily-grid"></div>
+        <div id="hwDashboardTiles" class="hw-dashboard-grid"></div>
+        <div id="hwActivePanel" class="panel-card"></div>
+
+        <div style="margin-top:26px;">
+          <h3>Educational References</h3>
+          <div id="hwReferences" class="hw-ref-grid"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Search, Filter & Bookmark Collection (Prompts 3–16) -->
+    <section id="explorer" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="explorerTitle">Heritage Bookmark Collection</h2>
+            <p class="section-sub" data-i18n="explorerSub">
+              Search monuments, festivals, classical dances, arts &amp; crafts, or historical personalities and bookmark your favourites.
+            </p>
+          </div>
+          <div class="search-wrap">
+            <span class="search-icon" aria-hidden="true">🔎</span>
+            <input
+              id="searchInput"
+              type="search"
+              placeholder="Search Taj Mahal, Pongal, Hampi, Chola..."
+              data-i18n-placeholder="searchPlaceholder"
+              aria-label="Search heritage topics"
+            />
+          </div>
+        </div>
+
+        <div id="categoryFilters" class="filter-row" role="tablist" aria-label="Category filters"></div>
+
+        <div class="results-bar">
+          <span id="resultsSummary" class="muted"></span>
+          <button id="showSavedOnlyBtn" class="btn btn-text" type="button" data-i18n="showSavedOnly">
+            Show saved only
+          </button>
+        </div>
+
+        <div id="cardsGrid" class="cards-grid"></div>
+      </div>
+    </section>
+
+    <!-- Indian History Timeline (Prompt 22) -->
+    <section id="timeline" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="timelineTitle">Timeline of Indian Heritage &amp; History</h2>
+            <p class="section-sub" data-i18n="timelineSub">
+              Tap any milestone to mark it explored and add it to your learning progress.
+            </p>
+          </div>
+        </div>
+        <div id="timelineList" class="timeline-list"></div>
+      </div>
+    </section>
+
+    <!-- Virtual Heritage Gallery (Prompt 23) -->
+    <section id="gallery" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="galleryTitle">Virtual Heritage Gallery</h2>
+            <p class="section-sub" data-i18n="gallerySub">
+              Illustrated cultural plates crafted for offline study. Tap any plate to open the full viewer and save it as a bookmark.
+            </p>
+          </div>
+        </div>
+        <div id="galleryGrid" class="gallery-grid"></div>
+      </div>
+    </section>
+
+    <!-- Interactive Quiz (Prompts 17–18) -->
+    <section id="quiz" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="quizTitle">Interactive Heritage Quiz</h2>
+            <p class="section-sub" data-i18n="quizSub">
+              Answer multiple-choice questions with instant explanations to earn your Quiz Master badge.
+            </p>
+          </div>
+          <div class="pill-badge">
+            <span data-i18n="bestScoreLabel">Best Score</span>: <strong id="quizBestScore">0/10</strong>
+          </div>
+        </div>
+        <div id="quizContainer" class="panel-card"></div>
+      </div>
+    </section>
+
+    <!-- Heritage Knowledge Game (Prompt 19) -->
+    <section id="game" class="section">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="gameTitle">Heritage Clue &amp; Match Game</h2>
+            <p class="section-sub" data-i18n="gameSub">
+              Read the clue, reveal a hint if needed, and match it to the right monument, dance, festival, or leader!
+            </p>
+          </div>
+          <div class="pill-badge">
+            <span data-i18n="gameHighLabel">High Score</span>: <strong id="gameHighScore">0</strong>
+          </div>
+        </div>
+        <div id="gameContainer" class="panel-card"></div>
+      </div>
+    </section>
+
+    <!-- Progress Tracker (Prompt 24) -->
+    <section id="progress" class="section section-alt">
+      <div class="container">
+        <div class="section-head">
+          <div>
+            <h2 data-i18n="progressTitle">Student Learning Progress Tracker</h2>
+            <p class="section-sub" data-i18n="progressSub">
+              Track every heritage bookmark you read, save, quiz, and unlock badges automatically in your browser.
+            </p>
+          </div>
+          <button id="resetProgressBtn" class="btn btn-outline btn-sm" type="button" data-i18n="resetProgress">
+            Reset Progress
+          </button>
+        </div>
+
+        <div class="progress-overview panel-card">
+          <div class="progress-bar-header">
+            <strong data-i18n="overallMastery">Overall Heritage Mastery</strong>
+            <span id="overallMasteryText">0%</span>
+          </div>
+          <div class="progress-track">
+            <div id="overallMasteryFill" class="progress-fill" style="width: 0%"></div>
+          </div>
+
+          <div class="progress-metrics">
+            <div class="metric-card">
+              <span class="metric-icon">📖</span>
+              <strong id="metricExplored">0</strong>
+              <span data-i18n="metricExploredLabel">Topics Explored</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-icon">🔖</span>
+              <strong id="metricBookmarks">0</strong>
+              <span data-i18n="metricBookmarksLabel">Bookmarks Saved</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-icon">🕰️</span>
+              <strong id="metricTimeline">0</strong>
+              <span data-i18n="metricTimelineLabel">Timeline Events</span>
+            </div>
+            <div class="metric-card">
+              <span class="metric-icon">🏆</span>
+              <strong id="metricQuiz">0%</strong>
+              <span data-i18n="metricQuizLabel">Best Quiz Score</span>
+            </div>
+          </div>
+
+          <h3 class="badges-heading" data-i18n="badgesTitle">Achievement Badges</h3>
+          <div id="badgesGrid" class="badges-grid"></div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong data-i18n="footerTitle">Digital Heritage Bookmark Explorer</strong>
+        <p class="muted" data-i18n="footerDesc">
+          Built with HTML, CSS, and JavaScript for offline-friendly student learning in English &amp; Tamil.
+        </p>
+      </div>
+      <div class="footer-links">
+        <a href="#home" data-i18n="backToTop">Back to top ↑</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Heritage Topic Detail Modal -->
+  <div id="detailModal" class="modal-backdrop" hidden>
+    <div class="modal-dialog" role="dialog" aria-modal="true" aria-labelledby="modalTitle">
+      <button id="modalCloseBtn" class="modal-close" type="button" aria-label="Close">✕</button>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- Saved Bookmarks Side Drawer -->
+  <div id="bookmarksDrawer" class="drawer-backdrop" hidden>
+    <aside class="drawer-panel" role="dialog" aria-modal="true" aria-label="Saved Bookmarks">
+      <div class="drawer-head">
+        <h3 data-i18n="myBookmarksHeading">My Saved Bookmarks</h3>
+        <button id="drawerCloseBtn" class="icon-btn" type="button" aria-label="Close bookmarks">✕</button>
+      </div>
+      <div id="drawerBody" class="drawer-body"></div>
+      <div class="drawer-foot">
+        <button id="exportNotesBtn" class="btn btn-outline btn-sm" type="button" data-i18n="exportNotes">
+          Export Notes (.txt)
+        </button>
+        <button id="clearBookmarksBtn" class="btn btn-text btn-sm danger" type="button" data-i18n="clearAll">
+          Clear All
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+
+  <script src="data.js"></script>
+  <script src="app.js"></script>
+  <script src="heritage-world-data.js"></script>
+  <script src="heritage-world.js"></script>
+</body>
+</html>

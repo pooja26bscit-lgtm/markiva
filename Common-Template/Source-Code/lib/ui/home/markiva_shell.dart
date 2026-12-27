@@ -4,6 +4,7 @@ import 'package:provider/provider.dart';
 import '../../models/user_profile.dart';
 import '../../state/markiva_controller.dart';
 import '../profile/profile_screen.dart';
+import 'ai_guide_screen.dart';
 import 'book_reader_screen.dart';
 import 'bookmarks_screen.dart';
 import 'library_screen.dart';
@@ -28,6 +29,7 @@ class _MarkivaShellState extends State<MarkivaShell> {
     final pages = <Widget>[
       LibraryScreen(user: widget.user),
       const BookmarksScreen(),
+      const AiGuideScreen(),
       const TopicsScreen(),
       ProfileScreen(user: widget.user),
     ];
@@ -39,7 +41,7 @@ class _MarkivaShellState extends State<MarkivaShell> {
           Padding(
             padding: const EdgeInsets.only(right: 12),
             child: GestureDetector(
-              onTap: () => setState(() => _selectedIndex = 3),
+              onTap: () => setState(() => _selectedIndex = 4),
               child: CircleAvatar(
                 radius: 18,
                 backgroundColor: widget.user.avatarColor,
@@ -75,6 +77,11 @@ class _MarkivaShellState extends State<MarkivaShell> {
                   ),
             selectedIcon: const Icon(Icons.bookmark_rounded),
             label: 'Bookmarks',
+          ),
+          const NavigationDestination(
+            icon: Icon(Icons.auto_awesome_outlined),
+            selectedIcon: Icon(Icons.auto_awesome_rounded),
+            label: 'AI Guide',
           ),
           const NavigationDestination(
             icon: Icon(Icons.explore_outlined),

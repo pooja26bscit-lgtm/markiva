@@ -8,6 +8,7 @@ import '../../models/reader_settings.dart';
 import '../../state/markiva_controller.dart';
 import '../widgets/book_cover.dart';
 import '../widgets/heritage_artwork.dart';
+import 'ai_guide_screen.dart';
 
 class BookReaderScreen extends StatefulWidget {
   const BookReaderScreen({
@@ -82,6 +83,14 @@ class _BookReaderScreenState extends State<BookReaderScreen> {
           ],
         ),
         actions: [
+          IconButton(
+            tooltip: 'Ask AI Guide & word meanings',
+            icon: const Icon(Icons.auto_awesome_rounded),
+            onPressed: () => _openAiGuide(
+              initialPrompt:
+                  'Explain ${content.chapterTitle} in simple words',
+            ),
+          ),
           IconButton(
             tooltip: 'Book cover & preface',
             icon: const Icon(Icons.menu_book_rounded),
@@ -199,7 +208,7 @@ class _BookReaderScreenState extends State<BookReaderScreen> {
           ),
           const SizedBox(height: 20),
           Text(
-            'Key topics',
+            'Key topics (tap for word meaning & visual)',
             style: Theme.of(context).textTheme.labelLarge?.copyWith(
                   fontWeight: FontWeight.w700,
                 ),
@@ -209,11 +218,69 @@ class _BookReaderScreenState extends State<BookReaderScreen> {
             spacing: 8,
             runSpacing: 8,
             children: content.keyTopics
-                .map((topic) => Chip(
+                .map((topic) => ActionChip(
                       label: Text(topic),
-                      avatar: const Icon(Icons.category_outlined, size: 15),
+                      avatar: const Icon(Icons.auto_awesome_outlined, size: 15),
+                      onPressed: () => _openAiGuide(
+                        initialPrompt: 'What does $topic mean?',
+                      ),
                     ))
                 .toList(),
+          ),
+          const SizedBox(height: 20),
+          Card(
+            color: widget.book.accentColor.withValues(alpha: 0.08),
+            child: Padding(
+              padding: const EdgeInsets.all(16),
+              child: Column(
+                crossAxisAlignment: CrossAxisAlignment.start,
+                children: [
+                  Row(
+                    children: [
+                      Icon(Icons.auto_awesome_rounded,
+                          color: widget.book.accentColor, size: 20),
+                      const SizedBox(width: 8),
+                      Expanded(
+                        child: Text(
+                          'Have a doubt or unfamiliar word?',
+                          style: Theme.of(context)
+                              .textTheme
+                              .titleSmall
+                              ?.copyWith(fontWeight: FontWeight.w800),
+                        ),
+                      ),
+                    ],
+                  ),
+                  const SizedBox(height: 6),
+                  Text(
+                    'Ask Markiva’s AI Study Guide for a plain-language explanation with a visual plate, or scan a textbook page with your camera.',
+                    style: Theme.of(context).textTheme.bodySmall,
+                  ),
+                  const SizedBox(height: 12),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      FilledButton.tonalIcon(
+                        onPressed: () => _openAiGuide(
+                          initialPrompt:
+                              'Explain ${content.chapterTitle} in simple words',
+                        ),
+                        icon: const Icon(Icons.forum_outlined, size: 16),
+                        label: const Text('Ask AI'),
+                      ),
+                      OutlinedButton.icon(
+                        onPressed: () => _openAiGuide(
+                          initialMode: AiGuideMode.scan,
+                        ),
+                        icon: const Icon(Icons.camera_alt_outlined, size: 16),
+                        label: const Text('Scan Page'),
+                      ),
+                    ],
+                  ),
+                ],
+              ),
+            ),
           ),
           if (_page < widget.book.totalPages) ...[
             const SizedBox(height: 28),
@@ -336,6 +403,23 @@ class _BookReaderScreenState extends State<BookReaderScreen> {
       ]);
     }
     return widgets;
+  }
+
+  void _openAiGuide({
+    String? initialPrompt,
+    AiGuideMode initialMode = AiGuideMode.ask,
+  }) {
+    Navigator.of(context).push(
+      MaterialPageRoute<void>(
+        builder: (_) => AiGuideScreen(
+          contextBook: widget.book,
+          contextPage: _page,
+          initialPrompt: initialPrompt,
+          initialMode: initialMode,
+          standalone: true,
+        ),
+      ),
+    );
   }
 
   List<BookPicture> get _chapterPictures {
