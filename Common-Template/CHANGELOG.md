@@ -4,6 +4,27 @@ All notable commit-by-commit progressions for this project are documented in thi
 
 ---
 
+## [1c4d9b5] - 2026-12-27 07:44:00 IST
+
+- **Progression**: `96253ab` --> `1c4d9b5`
+- **Old Commit Hash**: `96253ab`
+- **New Commit Hash**: `1c4d9b5`
+- **Timestamp (IST)**: `2026-12-27 07:44:00 IST`
+- **Commit Message**: `feat: add 100% offline AI guide, dictionary, books, and ML Kit OCR APK`
+
+### Progression Summary
+Added a native-style 5-tab mobile bottom navigation shell (`Books`, `Saved`, `AI Guide`, `World`, `Learn`) opening directly onto the offline AI Guide.
+Added `offline-books-data.js`, `offline-app.js`, and `offline-app.css` with 3 multi-chapter heritage books, smart auto-bookmarking, 22+ illustrated dictionary terms (English/Tamil + pronunciation), and a full-index offline AI doubt solver with visual plates.
+Integrated Android `CAMERA` permission and bundled Google ML Kit offline OCR (`com.google.mlkit:text-recognition:16.0.1`) inside `MainActivity.java` via `@JavascriptInterface`.
+Rebuilt and verified the Capacitor + Gradle + Java APK (`48.06 MB`, containing `libmlkit_google_ocr_pipeline.so` and offline UI assets) and pushed to `origin/main`.
+
+### Keylogger Report
+No automated Python changelog script was executed because Python is not installed on this machine.
+The progression entry was recorded manually from real `git` and Gradle build output.
+No keylogger log contents were fabricated or committed.
+
+---
+
 ## [f2e9232] - 2026-12-27 07:30:00 IST
 
 - **Progression**: `17b51eb` --> `f2e9232`
