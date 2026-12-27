@@ -1,0 +1,242 @@
+// Markiva — Full Offline Cultural Heritage Books (for Book Reader + Auto-Bookmark + Offline AI)
+
+const MARKIVA_BOOKS = [
+  {
+    id: "tamil-heritage-chronicles",
+    title: { en: "Echoes of Tamilakam", ta: "தமிழகத்தின் எதிரொலிகள்" },
+    author: "Markiva Heritage Archive",
+    category: "Tamil Heritage",
+    palette: ["#8C2D19", "#D49B38"],
+    art: "mahabalipuram",
+    desc: {
+      en: "Sangam poetry, Keeladi discoveries, Chola engineering, Kudavolai democracy, and maritime ports.",
+      ta: "சங்க இலக்கியம், கீழடி அகழாய்வு, சோழர் பொறியியல் மற்றும் குடவோலைத் தேர்தல் முறை.",
+    },
+    pages: [
+      {
+        page: 1,
+        featured: true,
+        chapter: { en: "Keeladi & the Vaigai River", ta: "கீழடியும் வைகை நதியும்" },
+        era: "6th Century BCE",
+        region: "Madurai, Tamil Nadu",
+        art: "temple",
+        topics: ["Keeladi", "Tamil-Brahmi", "Urban Drainage", "Sangam Era"],
+        highlight: {
+          en: "Brick drainage channels and Tamil-Brahmi inscribed pottery prove thriving urban literacy along the Vaigai.",
+          ta: "செங்கல் வடிகால்களும் தமிழ்-பிராமி மட்கல ஓடுகளும் வைகைக் கரையின் நகர்ப்புற எழுத்தறிவை உறுதி செய்கின்றன.",
+        },
+        text: {
+          en: "Excavations at Keeladi along the Vaigai River near Madurai uncovered well-planned brick structures, covered drainage channels, spindle whorls used for weaving, glass beads, and pottery inscribed in Tamil-Brahmi script. Radiocarbon dating places the urban settlement around the 6th century BCE—showing that ancient Tamilakam had literate artisans, organized trade, and civic water management during the Sangam period.",
+          ta: "மதுரைக்கு அருகில் வைகை ஆற்றங்கரையில் உள்ள கீழடி அகழாய்வில் செங்கல் கட்டுமானங்கள், மூடிய வடிகால்கள், நெசவு நூற்புக் கருவிகள், பாசி மணிகள் மற்றும் தமிழ்-பிராமி எழுத்துப் பொறித்த மட்கல ஓடுகள் கிடைத்துள்ளன. இது கி.மு. 6-ஆம் நூற்றாண்டிலேயே தமிழ்ச் சமூகம் எழுத்தறிவும் நகர்ப்புற வணிகமும் கொண்டிருந்தது என்பதை நிரூபிக்கிறது.",
+        },
+      },
+      {
+        page: 2,
+        featured: true,
+        chapter: { en: "Sangam Literature & Five Great Epics", ta: "சங்க இலக்கியம் & ஐம்பெருங்காப்பியங்கள்" },
+        era: "300 BCE – 500 CE",
+        region: "Tamilakam",
+        art: "craft",
+        topics: ["Sangam Literature", "Silappathikaram", "Thirukkural", "Thinai"],
+        highlight: {
+          en: "Agam celebrates inner love and family life; Puram celebrates ethics, courage, and civic generosity.",
+          ta: "அகம் இல்லறத்தையும் அன்பையும்; புறம் அறம், வீரம் மற்றும் ஈகையையும் பாடுகிறது.",
+        },
+        text: {
+          en: "The Sangam anthologies—Ettuthokai and Pattuppattu—organize poems around five ecological landscapes called Thinai: Kurinji (mountains), Mullai (forests), Marutham (fertile plains), Neithal (coastal shores), and Palai (arid regions). Alongside Thiruvalluvar's 1,330 Thirukkural couplets, the Five Great Epics led by Silappathikaram and Manimekalai explore justice, compassion, and bustling ancient cities.",
+          ta: "சங்க இலக்கியங்களான எட்டுத்தொகையும் பத்துப்பாட்டும் குறிஞ்சி, முல்லை, மருதம், நெய்தல், பாலை ஆகிய ஐந்திணைப் பின்னணியில் வாழ்வியலைப் பாடுகின்றன. திருக்குறள் மற்றும் சிலப்பதிகாரம், மணிமேகலை உள்ளிட்ட ஐம்பெருங்காப்பியங்கள் நீதியையும் கருணையையும் எடுத்துரைக்கின்றன.",
+        },
+      },
+      {
+        page: 3,
+        featured: true,
+        chapter: { en: "Chola Kudavolai & Kallanai Dam", ta: "சோழர் குடவோலை & கல்லணை" },
+        era: "2nd – 11th Century CE",
+        region: "Thanjavur & Kaveri Delta",
+        art: "hampi",
+        topics: ["Kudavolai", "Kallanai", "Chola Bronze", "Kalvettu"],
+        highlight: {
+          en: "Citizens wrote candidate names on palm leaves and drew them from a clay pot to elect fair local committees.",
+          ta: "பனை ஓலையில் பெயர்களை எழுதி குடத்திலிருந்து எடுத்து நேர்மையான உள்ளாட்சித் தலைவர்கள் தேர்ந்தெடுக்கப்பட்டனர்.",
+        },
+        text: {
+          en: "Ancient Tamil rulers paired lasting stone engineering with accountable local governance. Kallanai (Grand Anicut) built on the Kaveri around the 2nd century CE by Karikala Chola used interlocking stones in rushing river currents and still irrigates fields today. Centuries later, Uttaramerur Kalvettu (temple wall inscriptions) recorded the Kudavolai palm-leaf ballot system used to select village committees fairly.",
+          ta: "கரிகாலச் சோழன் கி.பி. 2-ஆம் நூற்றாண்டில் கட்டிய கல்லணை இன்றும் காவிரிப் பாசனத்திற்கு உதவும் பொறியியல் அதிசயம். பிற்காலத்தில் உத்திரமேரூர் கல்வெட்டுகள் குடவோலை என்ற பனை ஓலைத் தேர்தல் முறையைத் தெளிவாகப் பதிவு செய்கின்றன.",
+        },
+      },
+      {
+        page: 4,
+        featured: false,
+        chapter: { en: "Mahabalipuram Coastal Sculptures", ta: "மாமல்லபுரக் கடற்கரைச் சிற்பங்கள்" },
+        era: "7th – 8th Century CE",
+        region: "Chengalpattu, Tamil Nadu",
+        art: "mahabalipuram",
+        topics: ["Mahabalipuram", "Pancha Rathas", "Pallavas", "Bas-Relief"],
+        highlight: {
+          en: "The Pancha Rathas are five monolithic shrines carved completely out of single granite boulders.",
+          ta: "பஞ்ச ரதங்கள் ஒரே கருங்கல் பாறையில் முழுமையாகச் செதுக்கப்பட்ட ஐந்து கோயில்கள் ஆகும்.",
+        },
+        text: {
+          en: "Under Pallava rulers Narasimhavarman I (Mamalla) and Rajasimha, Mahabalipuram became a living stone workshop facing the Bay of Bengal. Master sculptors carved the five Pancha Rathas from solid rock, raised the Shore Temple against salt winds, and chiseled 'Arjuna's Penance'—one of the largest open-air bas-relief murals in the world.",
+          ta: "பல்லவ மன்னர்களின் ஆதரவில் மாமல்லபுரம் திறந்தவெளிச் சிற்பக் கலைக்கூடமாகத் திகழ்ந்தது. பஞ்ச ரதங்கள், கடற்கரைக் கோயில் மற்றும் அர்ஜுனன் தபசு புடைப்புச் சிற்பம் ஆகியவை உலகப் புகழ் பெற்றவை.",
+        },
+      },
+    ],
+  },
+  {
+    id: "stones-that-remember",
+    title: { en: "Stones That Remember", ta: "நினைவுகளைச் சுமக்கும் கற்கள்" },
+    author: "A. Raghavan & M. Deshmukh",
+    category: "Architecture",
+    palette: ["#9C3D28", "#C48B3B"],
+    art: "taj",
+    desc: {
+      en: "Stepwells, Taj Mahal symmetry, Red Fort ramparts, Zellige geometry, and nail-free Kigumi joinery.",
+      ta: "படிக்கட்டுக் கிணறுகள், தாஜ்மஹால், செங்கோட்டை, ஜெலிஜ் ஓடுகள் மற்றும் கிகுமி மரக்கலை.",
+    },
+    pages: [
+      {
+        page: 1,
+        featured: true,
+        chapter: { en: "Stepwells (Vav) of Gujarat", ta: "குஜராத் படிக்கட்டுக் கிணறுகள் (வாவ்)" },
+        era: "11th Century CE",
+        region: "Western India",
+        art: "temple",
+        topics: ["Stepwell", "Aquifer", "Climate Design"],
+        highlight: {
+          en: "Each descending tier cooled the air by several degrees, turning water collection into a shaded civic hall.",
+          ta: "ஒவ்வொரு கீழ்த்தளமும் காற்றைக் குளிர்வித்து, நீர் எடுக்கும் இடத்தை அமைதியான சமூக மண்டபமாக மாற்றியது.",
+        },
+        text: {
+          en: "Long before electric pumps, towns in Gujarat and Rajasthan built inverted stone temples called vavs or baolis descending deep into monsoon aquifers. Every carved landing shielded groundwater from evaporation and offered cool shade where travelers and village families rested together.",
+          ta: "மின்சார மோட்டார்கள் இல்லாத காலத்தில், குஜராத் மற்றும் ராஜஸ்தான் மக்கள் மழைநீர் ஊற்றுகளை அடைய 'வாவ்' அல்லது 'பாவோலி' எனப்படும் படிக்கட்டுக் கிணறுகளைக் கட்டினர். அவை கோடையில் குளிர்ச்சியான ஓய்விடங்களாகவும் திகழ்ந்தன.",
+        },
+      },
+      {
+        page: 2,
+        featured: true,
+        chapter: { en: "Taj Mahal & Red Fort", ta: "தாஜ்மஹால் & செங்கோட்டை" },
+        era: "1632 – 1653 CE",
+        region: "Agra & Old Delhi",
+        art: "taj",
+        topics: ["Taj Mahal", "Red Fort", "Charbagh", "Mortar"],
+        highlight: {
+          en: "The four minarets of the Taj Mahal lean slightly outward to protect the central tomb during earthquakes.",
+          ta: "நிலநடுக்கத்தின் போது மையக் கல்லறையைக் காக்க தாஜ்மஹாலின் நான்கு மினாரெட்டுகளும் சற்று வெளிப்புறம் சாய்வாக உள்ளன.",
+        },
+        text: {
+          en: "Commissioned during Shah Jahan's reign, the Taj Mahal stands on the Yamuna riverbank surrounded by a symmetrical charbagh garden. Nearby in Old Delhi, the towering sandstone Red Fort (Lal Qila) served as an imperial citadel; every August 15th India's flag is hoisted above its Lahori Gate.",
+          ta: "ஷாஜகான் காலத்தில் யமுனை நதிக்கரையில் கட்டப்பட்ட தாஜ்மஹால் 'சார் பாக்' தோட்ட அமைப்பைக் கொண்டது. பழைய டெல்லியில் உள்ள செங்கோட்டையின் லஹோரி வாயிலில் சுதந்திர தினக் கொடியேற்றப்படுகிறது.",
+        },
+      },
+      {
+        page: 3,
+        featured: true,
+        chapter: { en: "Zellige Tiles & Kigumi Woodwork", ta: "ஜெலிஜ் ஓடுகள் & கிகுமி மர இணைப்பு" },
+        era: "8th – 14th Century CE",
+        region: "Granada & Kyoto",
+        art: "craft",
+        topics: ["Zellige", "Kigumi", "Sacred Geometry"],
+        highlight: {
+          en: "Kigumi timber joints flex safely during earthquakes and use zero iron nails.",
+          ta: "கிகுமி மர இணைப்புகள் இரும்பு ஆணிகளின்றி நிலநடுக்கத்தின் போது நெகிழ்ந்து பாதுகாக்கும்.",
+        },
+        text: {
+          en: "In Granada's Alhambra, artisans chiseled glazed ceramic tiles called zellige into unending symmetrical stars using compass ratios. Across the world in Kyoto, carpenters practiced kigumi—interlocking cypress beams like 3D puzzles without iron nails so historic pagodas endure centuries of earthquakes.",
+          ta: "ஸ்பெயினின் அல்ஹம்ராவில் 'ஜெலிஜ்' எனும் வண்ணக் களிமண் ஓடுகள் கணித சமச்சீரில் பதிக்கப்பட்டன. ஜப்பானின் கியோட்டோவில் 'கிகுமி' எனும் ஆணியற்ற மர இணைப்புக் கலை நிலநடுக்கத்தைத் தாங்க உதவுகிறது.",
+        },
+      },
+    ],
+  },
+  {
+    id: "living-arts-and-science",
+    title: { en: "Rhythm, Loom & Science", ta: "தாளம், தறி & அறிவியல்" },
+    author: "L. Subramanian & K. Menon",
+    category: "Arts & Science",
+    palette: ["#2F5D62", "#C59B4A"],
+    art: "dance",
+    desc: {
+      en: "Kanchipuram zari silk, Bharatanatyam, Carnatic ragas, Pongal, Aryabhata & Nixtamalization.",
+      ta: "காஞ்சிப் பட்டு, பரதநாட்டியம், கர்நாடக இசை, பொங்கல் மற்றும் பண்டைய அறிவியல்.",
+    },
+    pages: [
+      {
+        page: 1,
+        featured: true,
+        chapter: { en: "Kanchipuram Silk & Zari", ta: "காஞ்சிபுரம் பட்டும் ஜரிகையும்" },
+        era: "Living Tradition",
+        region: "Tamil Nadu, India",
+        art: "craft",
+        topics: ["Zari", "Kanchipuram", "Gopuram", "Kente", "Shibori"],
+        highlight: {
+          en: "Two weavers use three shuttles to fuse the silk body and gold-zari border seamlessly.",
+          ta: "இரண்டு நெசவாளர்கள் மூன்று நாடாக்கள் கொண்டு பட்டும் ஜரிகைக் கரையும் ஒன்றாகப் பிணைக்கின்றனர்.",
+        },
+        text: {
+          en: "In Kanchipuram's loom lanes, artisans weave heirloom sarees with mulberry silk and silver-core gold zari, borrowing stepped gopuram shapes from temple towers. Globally, Ghana's Kente strips encode proverbs in color, and Japan's shibori uses folded bindings inside living fermented indigo vats.",
+          ta: "காஞ்சிபுரம் நெசவாளர்கள் தூய பட்டுடன் தங்க ஜரிகை மற்றும் கோபுர வடிவங்களை இணைத்து நெய்கின்றனர். கானாவின் கென்டே துணிகளும் ஜப்பானின் ஷிபோரி சாயக் கலையும் உலகின் சிறந்த நெசவு மரபுகளாகும்.",
+        },
+      },
+      {
+        page: 2,
+        featured: true,
+        chapter: { en: "Ragas, Talas & Classical Dances", ta: "ராகம், தாளம் & செவ்வியல் நடனங்கள்" },
+        era: "2nd Century BCE – Present",
+        region: "India",
+        art: "dance",
+        topics: ["Raga", "Gamaka", "Tala", "Bharatanatyam", "Griot"],
+        highlight: {
+          en: "A raga is a living melodic grammar with subtle note bends called gamakas that awaken specific moods.",
+          ta: "ராகம் என்பது 'கமகம்' எனும் மென்மையான சுர வளைவுகளால் உணர்ச்சியைத் தரும் இசை இலக்கணமாகும்.",
+        },
+        text: {
+          en: "Unlike a rigid Western scale, an Indian raga moves through expressive curves called gamakas while mridangam or tabla percussion holds repeating rhythmic cycles called talas. Bharatanatyam from Tamil Nadu unites Bhava (emotion), Raga (melody), and Tala (rhythm) alongside hand mudras to tell timeless stories.",
+          ta: "இந்திய இசையில் ராகம் உணர்வையும், தாளம் கால அளவையும் தருகின்றன. தமிழ்நாட்டின் பரதநாட்டியம் பாவம், ராகம், தாளம் ஆகிய மூன்றையும் முத்திரைகளுடன் இணைக்கிறது.",
+        },
+      },
+      {
+        page: 3,
+        featured: true,
+        chapter: { en: "Ancient Science & Food Chemistry", ta: "பண்டைய அறிவியலும் உணவு வேதியியலும்" },
+        era: "5th Century CE – Present",
+        region: "India & Mesoamerica",
+        art: "festival",
+        topics: ["Aryabhata", "Iron Pillar", "Nixtamalization", "Pongal"],
+        highlight: {
+          en: "Simmering dried maize in wood ash or lime frees niacin naturally—ancient Mesoamerican kitchen chemistry.",
+          ta: "உலர்ந்த சோளத்தைச் சுண்ணாம்பு நீரில் வேகவைப்பதன் மூலம் சத்துக்கள் இயற்கையாகக் கிடைக்கின்றன.",
+        },
+        text: {
+          en: "Aryabhata calculated Earth's rotation and eclipse geometry in the 5th century CE. Delhi's 1,600-year-old Iron Pillar resists rust thanks to protective phosphorus-rich chemistry. In culinary heritage, Mesoamerican nixtamalization unlocks vitamin B3 (niacin) in corn, while Tamil Nadu's Pongal honors solar cycles, farmers, and seasonal harvests.",
+          ta: "ஆர்யபட்டா கி.பி. 5-ஆம் நூற்றாண்டிலேயே பூமியின் சுழற்சியையும் கிரகணங்களையும் கணித்தார். டெல்லி இரும்புத் தூண் துருப்பிடிக்காத வேதியியல் அமைப்பையும், பொங்கல் விழா இயற்கைக்கு நன்றி செலுத்தும் பண்பாட்டையும் காட்டுகின்றன.",
+        },
+      },
+    ],
+  },
+];
+
+// Rich Offline Illustrated Dictionary (Word Meanings + Pronunciation + Tamil + Visual Plate)
+const MARKIVA_GLOSSARY = [
+  { term: "Keeladi", pron: "KEE-la-dee", ta: "கீழடி", art: "temple", color: ["#8C2D19", "#D49B38"], meaningEn: "An important Sangam-era archaeological site near Madurai on the Vaigai River dating to ~6th century BCE.", meaningTa: "மதுரைக்கு அருகில் வைகை ஆற்றங்கரையில் உள்ள கி.மு. 6-ஆம் நூற்றாண்டு சங்க கால அகழாய்வுத் தலம்.", example: "Tamil-Brahmi pottery found at Keeladi proved early urban literacy.", bookId: "tamil-heritage-chronicles", page: 1 },
+  { term: "Kalvettu", pron: "KAL-vet-too", ta: "கல்வெட்டு", art: "temple", color: ["#8C2D19", "#D49B38"], meaningEn: "Stone inscription—royal grants, rules, elections, and poetry carved on temple walls and pillars.", meaningTa: "கோயில் சுவர்களிலும் தூண்களிலும் செதுக்கப்பட்ட அரச ஆணைகள் மற்றும் வரலாற்றுச் செய்திகள்.", example: "The Uttaramerur kalvettu describes the Kudavolai village election.", bookId: "tamil-heritage-chronicles", page: 3 },
+  { term: "Kudavolai", pron: "KOO-da-vo-lie", ta: "குடவோலை", art: "hampi", color: ["#9C3D28", "#C48B3B"], meaningEn: "Ancient Chola ballot system where names written on palm leaves were drawn from a clay pot to elect local leaders.", meaningTa: "பனை ஓலையில் பெயர் எழுதிக் குடத்திலிருந்து எடுத்து ஊர் நிர்வாகிகளைத் தேர்ந்தெடுக்கும் சோழர் முறை.", example: "Kudavolai promoted fair, transparent local self-government.", bookId: "tamil-heritage-chronicles", page: 3 },
+  { term: "Thinai", pron: "THI-nai", ta: "திணை", art: "mahabalipuram", color: ["#1F5D73", "#D9A45B"], meaningEn: "Five classical Tamil ecological landscapes: Kurinji, Mullai, Marutham, Neithal, and Palai.", meaningTa: "குறிஞ்சி, முல்லை, மருதம், நெய்தல், பாலை ஆகிய ஐந்து தமிழ் நிலவகைகள்.", example: "Each Thinai shaped distinct crops, songs, and customs.", bookId: "tamil-heritage-chronicles", page: 2 },
+  { term: "Stepwell (Vav)", pron: "STEP-wel / VAHV", ta: "படிக்கட்டுக் கிணறு (வாவ்)", art: "temple", color: ["#9C3D28", "#C48B3B"], meaningEn: "A deep stone well reached by shaded tiers of steps built to store monsoon water and cool desert air.", meaningTa: "மழைநீரைச் சேமித்து வெயிலின் தாக்கத்தைக் குறைக்கப் பல அடுக்குப் படிகளுடன் கட்டப்பட்ட கிணறு.", example: "Villagers rested on the cool lower landings of the vav during summer.", bookId: "stones-that-remember", page: 1 },
+  { term: "Aquifer", pron: "AK-wi-fer", ta: "நிலத்தடி நீரூற்று", art: "mahabalipuram", color: ["#1F5D73", "#D9A45B"], meaningEn: "An underground layer of porous rock or sand that naturally holds rainwater.", meaningTa: "மழைநீரை இயற்கையாகச் சேமித்து வைக்கும் நிலத்தடிப் பாறை அல்லது மணல் அடுக்கு.", example: "Stepwells descended deep enough to reach seasonal aquifers.", bookId: "stones-that-remember", page: 1 },
+  { term: "Zellige", pron: "zeh-LEEJ", ta: "ஜெலிஜ் ஓடுகள்", art: "craft", color: ["#255F63", "#D69E45"], meaningEn: "Hand-chiseled glazed ceramic tiles fitted into repeating symmetrical geometric star mosaics.", meaningTa: "கையால் செதுக்கப்பட்ட பளபளப்பான களிமண் ஓடுகளை சமச்சீர் நட்சத்திர வடிவில் பதிக்கும் கலை.", example: "Sunlight sparkled across the blue zellige dado walls.", bookId: "stones-that-remember", page: 3 },
+  { term: "Kigumi", pron: "KEE-goo-mee", ta: "கிகுமி மரக்கலை", art: "craft", color: ["#6B4423", "#C59B4A"], meaningEn: "Traditional Japanese woodworking that interlocks beams tightly without metal nails so temples flex in earthquakes.", meaningTa: "இரும்பு ஆணிகளின்றி மரங்களைப் புதிர்போல் இணைக்கும் ஜப்பானிய நிலநடுக்கத் தடுப்புக் கலை.", example: "Historic Kyoto pagodas endure tremors thanks to kigumi joints.", bookId: "stones-that-remember", page: 3 },
+  { term: "Bas-Relief", pron: "BAH-ri-leef", ta: "புடைப்புச் சிற்பம்", art: "mahabalipuram", color: ["#8C3B2B", "#D19E3E"], meaningEn: "Shallow sculpture carved into a flat wall so figures stand out slightly and catch diagonal sunlight.", meaningTa: "சமதளச் சுவரில் உருவங்கள் லேசாகத் தூக்கலாகத் தெரியும்படி செதுக்கப்படும் சிற்பம்.", example: "Arjuna's Penance is a giant open-air bas-relief at Mahabalipuram.", bookId: "tamil-heritage-chronicles", page: 4 },
+  { term: "Zari", pron: "ZAH-ree", ta: "ஜரிகை", art: "craft", color: ["#2F5D62", "#C59B4A"], meaningEn: "Decorative gold-plated silver-core thread woven seamlessly into Kanchipuram heirloom silk.", meaningTa: "காஞ்சிப் பட்டுப் புடவைகளில் நெய்யப்படும் தங்க முலாம் பூசப்பட்ட வெள்ளி இழை.", example: "Three shuttles lock heavy silk and bright gold zari together.", bookId: "living-arts-and-science", page: 1 },
+  { term: "Gopuram", pron: "GO-poo-rum", ta: "கோபுரம்", art: "temple", color: ["#8C3B2B", "#D19E3E"], meaningEn: "Towering, sculpted entrance gateway crowning the outer walls of South Indian Dravidian temples.", meaningTa: "தென்னிந்தியத் திராவிடக் கோயில்களின் வாயில்களில் உயர்ந்து நிற்கும் சிற்ப நுழைவு வாயில்.", example: "Kanchipuram weavers borrow stepped gopuram borders in silk.", bookId: "living-arts-and-science", page: 1 },
+  { term: "Kente", pron: "KEN-tay", ta: "கென்டே துணி", art: "craft", color: ["#255F63", "#D69E45"], meaningEn: "Ghanaian cloth made from narrow hand-woven strips whose colors and geometry express Akan proverbs.", meaningTa: "கானா நாட்டில் பழமொழிகளை வண்ணம் மற்றும் வடிவங்களால் வெளிப்படுத்தும் கைத்தறித் துணி.", example: "Gold Kente symbolizes warmth, dignity, and celebration.", bookId: "living-arts-and-science", page: 1 },
+  { term: "Shibori", pron: "shih-BO-ree", ta: "ஷிபோரி சாயக்கலை", art: "craft", color: ["#1F436E", "#7FA6C9"], meaningEn: "Japanese resist-dyeing where fabric is folded or tied before dipping into living fermented indigo vats.", meaningTa: "துணியை மடித்துக் கட்டி இயற்கை இண்டிகோ சாயத்தில் நனைத்து வடிவங்களை உருவாக்கும் கலை.", example: "Unbinding the shibori cloth revealed crisp white ripple stars.", bookId: "living-arts-and-science", page: 1 },
+  { term: "Raga", pron: "RAH-gah", ta: "ராகம்", art: "dance", color: ["#5D3A6A", "#D19A45"], meaningEn: "A living Indian melodic framework expressing a specific mood, season, or time of day.", meaningTa: "குறிப்பிட்ட உணர்ச்சி, பருவம் மற்றும் நேரத்தை வெளிப்படுத்தும் இந்திய இசை இலக்கணம்.", example: "She opened the dusk concert with a calm, meditative raga.", bookId: "living-arts-and-science", page: 2 },
+  { term: "Gamaka", pron: "GAH-mah-kah", ta: "கமகம்", art: "dance", color: ["#5D3A6A", "#D19A45"], meaningEn: "Subtle bends, slides, or oscillations that bring warmth and emotion to a note in classical music.", meaningTa: "இசை சுரத்திற்கு உயிரும் உணர்ச்சியும் தரும் மென்மையான அசைவு மற்றும் வளைவு.", example: "Her vocal gamaka turned a simple pitch into pure feeling.", bookId: "living-arts-and-science", page: 2 },
+  { term: "Tala", pron: "TAH-lah", ta: "தாளம்", art: "dance", color: ["#5D3A6A", "#D19A45"], meaningEn: "A repeating rhythmic beat cycle kept with hand claps, waves, or mridangam/tabla drums.", meaningTa: "கை தட்டல் மற்றும் மிருதங்கம்/தபேலா மூலம் அளவிடப்படும் சுழற்சி தாள முறை.", example: "Listeners nodded when the melody returned to beat one of the tala.", bookId: "living-arts-and-science", page: 2 },
+  { term: "Kallanai", pron: "KAL-la-nie", ta: "கல்லணை", art: "mahabalipuram", color: ["#1F5D73", "#D9A45B"], meaningEn: "One of the world's oldest functional stone dams, built across the Kaveri by Karikala Chola (~2nd c. CE).", meaningTa: "கரிகாலச் சோழன் கி.பி. 2-ஆம் நூற்றாண்டில் காவிரியில் கட்டிய உலகின் பழமையான அணைகளுள் ஒன்று.", example: "Kallanai still divides Kaveri water across delta fields today.", bookId: "tamil-heritage-chronicles", page: 3 },
+  { term: "Mortar", pron: "MOR-ter", ta: "சுண்ணாம்புக் கலவை", art: "hampi", color: ["#9C3D28", "#C48B3B"], meaningEn: "Cement or lime paste used to bond stone blocks—remarkably absent in interlocking monuments like Angkor & Brihadeeswarar.", meaningTa: "கற்களை ஒட்டவைக்கப் பயன்படும் கலவை; தஞ்சைப் பெரிய கோயில் கலவையின்றிப் பூட்டப்பட்டது.", example: "The dry-stone wall endured centuries without mortar.", bookId: "stones-that-remember", page: 2 },
+  { term: "Charbagh", pron: "char-BAHG", ta: "சார் பாக்", art: "taj", color: ["#C45B40", "#E8B968"], meaningEn: "Four-part symmetrical garden divided by intersecting water channels symbolizing calm paradise.", meaningTa: "நான்கு சமப் பகுதிகளாக நீர்க்கால்வாய்களால் பிரிக்கப்பட்ட சமச்சீர் தோட்ட அமைப்பு.", example: "The Taj Mahal reflects symmetrically inside its charbagh pools.", bookId: "stones-that-remember", page: 2 },
+  { term: "Nixtamalization", pron: "niks-tah-mah-li-ZAY-shun", ta: "நிக்ஸ்டமலைசேஷன்", art: "festival", color: ["#8C4A27", "#B59E42"], meaningEn: "Simmering dried corn in ash or lime water so it softens and naturally releases niacin (vitamin B3).", meaningTa: "உலர்ந்த சோளத்தைச் சுண்ணாம்பு நீரில் வேகவைத்துச் சத்துக்களை விடுவிக்கும் பண்டைய சமையல் அறிவியல்.", example: "Nixtamalization turns hard maize kernels into fragrant masa.", bookId: "living-arts-and-science", page: 3 },
+  { term: "Aryabhata", pron: "AR-ya-BAH-ta", ta: "ஆர்யபட்டா", art: "festival", color: ["#27496D", "#D4A14A"], meaningEn: "5th-century Indian mathematician & astronomer who explained Earth's rotation and eclipse geometry.", meaningTa: "கி.பி. 5-ஆம் நூற்றாண்டில் பூமியின் சுழற்சி மற்றும் கிரகணங்களை விளக்கிய இந்திய அறிவியலாளர்.", example: "Aryabhata accurately estimated the value of pi centuries ago.", bookId: "living-arts-and-science", page: 3 },
+  { term: "Epigraphy", pron: "eh-PIG-rah-fee", ta: "கல்வெட்டியல்", art: "temple", color: ["#8C2D19", "#D49B38"], meaningEn: "The scientific study and translation of ancient inscriptions carved on stone, metal, or pottery.", meaningTa: "கல், செப்பேடு மற்றும் மட்கலங்களில் உள்ள பழைய எழுத்துகளை ஆய்வு செய்யும் அறிவியல்.", example: "Epigraphy unlocked Chola village rules on temple walls.", bookId: "tamil-heritage-chronicles", page: 3 },
+];
